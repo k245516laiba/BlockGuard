@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Blockchain Fraud Detection</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <h1>BlockGuard</h1>
+            <p>Blockchain-Based Fraud Detection System</p>
+        </div>
+
+        <div class="integrity">
+            <span id="integrityStatus">Checking blockchain...</span>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="welcome">
+            <h2>Fraud Monitoring Dashboard</h2>
+            <p>Monitor transactions, detect suspicious activities and verify blockchain integrity.</p>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <h3>Total Transactions</h3>
+                <p id="totalTransactions">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Normal Transactions</h3>
+                <p id="normalTransactions">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Fraud Transactions</h3>
+                <p id="fraudTransactions">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Blocks</h3>
+                <p id="totalBlocks">0</p>
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Submit New Transaction</h2>
+
+            <form id="transactionForm">
+
+                <label>Sender Account</label>
+                <input
+                    type="text"
+                    id="sender"
+                    placeholder="Enter sender account"
+                    required
+                >
+
+                <label>Receiver Account</label>
+                <input
+                    type="text"
+                    id="receiver"
+                    placeholder="Enter receiver account"
+                    required
+                >
+
+                <label>Amount (PKR)</label>
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="Enter amount"
+                    min="1"
+                    step="0.01"
+                    required
+                >
+
+                <button type="submit">Submit Transaction</button>
+
+            </form>
+<label>Select Bank</label>
+
+<select id="bank" required>
+    <option value="Bank-A">Bank-A</option>
+    <option value="Bank-B">Bank-B</option>
+    <option value="Bank-C">Bank-C</option>
+</select>
+            <p id="formMessage"></p>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Testing Controls</h2>
+
+            <button id="loadSamples">Load 120 Sample Transactions</button>
+
+            <button id="tamperTest" class="danger">
+                Test Blockchain Integrity
+            </button>
+
+            <p id="testMessage"></p>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Fraud Alerts</h2>
+
+            <div id="alerts">
+                No fraud alerts.
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Transaction History</h2>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Sender Hash</th>
+                            <th>Bank</th>
+                            <th>Receiver Hash</th>
+                            <th>Amount (PKR)</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transactionTable"></tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+<section class="panel">
+
+    <h2>Account Verification</h2>
+    <label>Select Bank</label>
+
+<select id="checkBank" required>
+    <option value="Bank-A">Bank-A</option>
+    <option value="Bank-B">Bank-B</option>
+    <option value="Bank-C">Bank-C</option>
+</select>
+
+    <p>Check whether an account is listed in the shared fraud registry.</p>
+
+    <form id="registryCheckForm">
+
+        <label>Account Number</label>
+
+        <input
+            type="text"
+            id="checkAccount"
+            placeholder="Enter account number"
+            required
+        >
+
+        <button type="submit">Check Account</button>
+
+    </form>
+
+    <p id="registryCheckMessage"></p>
+
+</section>
+
+        <section class="panel">
+
+            <h2>Fraudulent Account Registry</h2>
+
+            <div id="registry">
+                No suspicious accounts.
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Blockchain Explorer</h2>
+
+            <div id="blocks"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>BlockGuard | Blockchain-Based Fraud Detection System</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
